@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Divinal Catering — Gastronomia de Excelência para Casamentos</title>
+<meta name="description" content="Divinal Catering transforma casamentos em experiências gastronómicas inesquecíveis. Serviço de catering de luxo no Norte de Portugal, com presença nos melhores espaços da região.">
+<meta name="keywords" content="catering casamentos, catering Porto, catering Braga, catering luxo, divinal catering">
+<meta property="og:title" content="Divinal Catering — Gastronomia de Excelência">
+<meta property="og:description" content="Catering de luxo para casamentos no Norte de Portugal">
+<meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f29cc8d83a?w=1200&q=80">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "Divinal Catering",
+  "description": "Catering de luxo para casamentos no Norte de Portugal",
+  "telephone": "+351919698505",
+  "email": "geral@divinalcatering.com",
+  "address": { "@type": "PostalAddress", "addressRegion": "Norte", "addressCountry": "PT" },
+  "servesCuisine": "Portuguese",
+  "priceRange": "€€€",
+  "sameAs": ["https://www.facebook.com/Divinal-Catering-252189784877790/","https://www.instagram.com/divinalcatering/"]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light;
+  --deep-black:#0C0B09;
+  --soft-black:#1A1814;
+  --warm-ivory:#F4EFE6;
+  --antique-gold:#B8973A;
+  --light-gold:#D4AF5A;
+  --white-cream:#FDFCF9;
+  --text-dark:#2A2720;
+  --text-muted:#6B6355;
+  --ease-luxury:cubic-bezier(0.76,0,0.24,1);
+  --ease-expo:cubic-bezier(0.16,1,0.3,1);
+}
+html{background:#0C0B09;color-scheme:light}
+body{
+  background:#0C0B09;color:#F4EFE6;
+  font-family:'Jost',sans-serif;font-weight:300;font-size:16px;line-height:1.6;
+  overflow-x:hidden;color-scheme:light;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.1}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:'Jost',sans-serif;cursor:pointer;border:none;background:none}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:80px;
+  transition:background .4s,backdrop-filter .4s;
+}
+.nav.scrolled{background:rgba(12,11,9,.92);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;letter-spacing:.12em;color:#D4AF5A}
+.nav-logo span{font-style:italic;font-weight:300}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#F4EFE6;opacity:.7;transition:opacity .3s,color .3s}
+.nav-links a:hover{opacity:1;color:#D4AF5A}
+.nav-cta{
+  padding:.55rem 1.4rem;border:1px solid #B8973A;
+  color:#D4AF5A;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  transition:background .3s,color .3s;
+}
+.nav-cta:hover{background:#B8973A;color:#0C0B09}
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:8px}
+.nav-burger span{display:block;width:24px;height:1px;background:#F4EFE6;transition:transform .3s,opacity .3s}
+.nav-burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-mobile{
+  display:none;position:fixed;inset:0;background:#0C0B09;z-index:99;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;letter-spacing:.05em;color:#F4EFE6;transition:color .3s}
+.nav-mobile a:hover{color:#D4AF5A}
+
+/* SITE WRAPPER & SECTIONS */
+.site-wrapper{position:relative;height:100vh;overflow:hidden}
+.section{
+  position:absolute;inset:0;
+  opacity:0;pointer-events:none;
+  transform:translateY(100%);
+  transition:transform .7s var(--ease-luxury),opacity .7s var(--ease-luxury);
+  overflow:hidden;
+}
+.section.active{opacity:1;pointer-events:all;transform:translateY(0)}
+.section.above{opacity:0;pointer-events:none;transform:translateY(-100%)}
+
+/* DOT NAV */
+.dot-nav{
+  position:fixed;right:2rem;top:50%;transform:translateY(-50%);
+  z-index:90;display:flex;flex-direction:column;gap:.75rem;
+}
+.dot-nav button{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(244,239,230,.3);border:1px solid rgba(184,151,58,.4);
+  transition:background .3s,transform .3s,border-color .3s;padding:0;
+}
+.dot-nav button.active{background:#B8973A;border-color:#B8973A;transform:scale(1.4)}
+.dot-nav button:hover{background:rgba(184,151,58,.7)}
+
+/* HERO */
+#hero{background:#0C0B09}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80');
+  background-size:cover;background-position:center;
+  animation:kenBurns 20s ease-in-out infinite alternate;
+  filter:brightness(.45);
+}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,11,9,.2) 0%,rgba(12,11,9,.5) 70%,rgba(12,11,9,.9) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 2rem;
+}
+.hero-eyebrow{
+  font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;
+  color:#B8973A;margin-bottom:2rem;opacity:0;
+  animation:fadeUp .8s var(--ease-expo) .3s forwards;
+}
+.hero-title{font-size:clamp(3.5rem,8vw,8rem);font-weight:300;color:#FDFCF9;line-height:.95;margin-bottom:1.5rem;font-style:italic}
+.word{display:inline-block;overflow:hidden}
+.word-inner{display:inline-block;transform:translateY(110%);animation:wordReveal .9s var(--ease-expo) forwards}
+.word:nth-child(1) .word-inner{animation-delay:.5s}
+.word:nth-child(2) .word-inner{animation-delay:.65s}
+.word:nth-child(3) .word-inner{animation-delay:.8s}
+.word:nth-child(4) .word-inner{animation-delay:.95s}
+.word:nth-child(5) .word-inner{animation-delay:1.1s}
+.word:nth-child(6) .word-inner{animation-delay:1.25s}
+@keyframes wordReveal{to{transform:translateY(0)}}
+.hero-subtitle{
+  font-size:clamp(.9rem,1.5vw,1.1rem);font-weight:300;color:rgba(244,239,230,.75);
+  max-width:480px;line-height:1.7;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .8s var(--ease-expo) 1.4s forwards;
+}
+.hero-actions{display:flex;gap:1.5rem;opacity:0;animation:fadeUp .8s var(--ease-expo) 1.6s forwards}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 2.2rem;background:#B8973A;color:#0C0B09;
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  font-family:'Jost',sans-serif;font-weight:500;
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.btn-gold::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(212,175,90,.4) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform .6s ease;
+}
+.btn-gold:hover{background:#D4AF5A}
+.btn-gold:hover::after{transform:translateX(100%)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 2.2rem;border:1px solid rgba(244,239,230,.4);
+  color:#F4EFE6;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  font-family:'Jost',sans-serif;transition:border-color .3s,background .3s;
+}
+.btn-outline:hover{border-color:#B8973A;background:rgba(184,151,58,.1)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeUp .8s var(--ease-expo) 2s forwards;
+}
+.hero-scroll span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,239,230,.5)}
+.scroll-line{width:1px;height:40px;background:rgba(184,151,58,.5);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SOBRE */
+#sobre{background:#F4EFE6;color:#2A2720}
+.sobre-inner{height:100%;display:grid;grid-template-columns:1fr 1fr}
+.sobre-photo{position:relative;overflow:hidden}
+.sobre-photo img{
+  width:100%;height:100%;object-fit:cover;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path 1.2s var(--ease-luxury) .3s,transform 8s ease;
+  transform:scale(1.05);
+}
+#sobre.active .sobre-photo img{clip-path:inset(0 0% 0 0);transform:scale(1)}
+.sobre-content{display:flex;flex-direction:column;justify-content:center;padding:6rem 5rem}
+.gold-line{
+  width:60px;height:1px;background:#B8973A;margin-bottom:2rem;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .8s var(--ease-expo) .4s;
+}
+#sobre.active .gold-line{transform:scaleX(1)}
+.eyebrow{
+  font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:#B8973A;margin-bottom:1.5rem;
+  opacity:0;transform:translateY(15px);
+  transition:opacity .6s var(--ease-expo) .7s,transform .6s var(--ease-expo) .7s;
+}
+#sobre.active .eyebrow,.active-reveal .eyebrow{opacity:1;transform:translateY(0)}
+.reveal-title{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s var(--ease-expo) .9s,transform .7s var(--ease-expo) .9s;
+}
+#sobre.active .reveal-title{opacity:1;transform:translateY(0)}
+.reveal-text{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s var(--ease-expo) 1.1s,transform .7s var(--ease-expo) 1.1s;
+}
+#sobre.active .reveal-text{opacity:1;transform:translateY(0)}
+.reveal-stats{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s var(--ease-expo) 1.3s,transform .7s var(--ease-expo) 1.3s;
+}
+#sobre.active .reveal-stats{opacity:1;transform:translateY(0)}
+.sobre-title{font-size:clamp(2.5rem,4vw,3.8rem);color:#2A2720;margin-bottom:1.5rem;font-style:italic}
+.sobre-text{font-size:.9rem;line-height:1.85;color:#6B6355;margin-bottom:1.2rem}
+.sobre-stats{
+  display:flex;gap:3rem;padding-top:2rem;
+  border-top:1px solid rgba(184,151,58,.3);
+}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:#B8973A;line-height:1;display:block}
+.stat-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#6B6355;margin-top:.4rem;display:block}
+
+/* ESPACOS */
+#espacos{background:#0C0B09}
+.espacos-inner{position:relative;width:100%;height:100%}
+.venue-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.venue-slide.active{opacity:1}
+.venue-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:brightness(.45);transform:scale(1.03);transition:transform 8s ease;
+}
+.venue-slide.active .venue-bg{transform:scale(1)}
+.venue-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(12,11,9,.85) 0%,rgba(12,11,9,.3) 60%,transparent 100%);
+}
+.venue-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 6rem;max-width:600px;
+}
+.venue-number{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:rgba(184,151,58,.2);line-height:1;margin-bottom:-1rem}
+.venue-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;color:#FDFCF9;margin-bottom:.8rem;font-style:italic}
+.venue-location{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:#B8973A;margin-bottom:1.5rem}
+.venue-desc{font-size:.88rem;line-height:1.8;color:rgba(244,239,230,.7);margin-bottom:2rem;max-width:380px}
+.venue-link{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#D4AF5A;
+  border-bottom:1px solid rgba(212,175,90,.4);padding-bottom:.3rem;transition:color .3s,border-color .3s;
+}
+.venue-link:hover{color:#FDFCF9;border-color:#FDFCF9}
+.venue-controls{
+  position:absolute;bottom:3rem;right:4rem;z-index:5;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.venue-arrow{
+  width:48px;height:48px;border:1px solid rgba(184,151,58,.4);
+  display:flex;align-items:center;justify-content:center;
+  color:#B8973A;font-size:1.4rem;transition:background .3s,border-color .3s;
+}
+.venue-arrow:hover{background:rgba(184,151,58,.15);border-color:#B8973A}
+.venue-counter{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(244,239,230,.5)}
+.venue-dots{position:absolute;bottom:3rem;left:6rem;z-index:5;display:flex;gap:.5rem}
+.venue-dot{width:20px;height:2px;background:rgba(244,239,230,.3);transition:background .3s,width .3s;cursor:pointer}
+.venue-dot.active{background:#B8973A;width:32px}
+
+/* SERVICOS */
+#servicos{background:#1A1814;overflow:hidden}
+.s-header{text-align:center;padding:4rem 2rem 2.5rem;position:relative;z-index:2}
+.s-eyebrow{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:#B8973A;margin-bottom:.75rem}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;font-style:italic;color:#FDFCF9}
+.s-track-wrap{position:relative;height:calc(100% - 160px);overflow:hidden}
+.s-track{display:flex;height:100%;transition:transform .7s var(--ease-luxury);will-change:transform}
+.s-card{
+  flex-shrink:0;width:380px;height:100%;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.s-card-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:brightness(.4);transition:filter .5s,transform .7s;
+}
+.s-card:hover .s-card-bg{filter:brightness(.6);transform:scale(1.04)}
+.s-card-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,11,9,.9) 100%)}
+.s-card-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem 2rem;
+}
+.s-card-icon{font-size:1.8rem;margin-bottom:.8rem;color:#D4AF5A}
+.s-card h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:#FDFCF9;font-style:italic}
+.s-card p{font-size:.82rem;color:rgba(244,239,230,.65);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .5s ease;margin-top:.5rem}
+.s-card:hover p{max-height:120px}
+.s-hint{
+  position:absolute;right:1.5rem;bottom:50%;transform:translateY(50%) rotate(90deg);
+  font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,239,230,.25);
+}
+
+/* GASTRONOMIA */
+#gastronomia{background:#F4EFE6;color:#2A2720}
+.gastro-inner{height:100%;display:grid;grid-template-columns:1fr 1.2fr}
+.gastro-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem;border-right:1px solid rgba(184,151,58,.2);overflow-y:auto;
+}
+.gastro-tab{
+  padding:1.2rem 0;border-bottom:1px solid rgba(184,151,58,.15);cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.gastro-tab::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:#B8973A;transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease-expo);
+}
+.gastro-tab.active::before{transform:scaleY(1)}
+.gastro-tab-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:#2A2720;
+  display:flex;align-items:center;justify-content:space-between;padding-left:1rem;
+  transition:color .3s;
+}
+.gastro-tab.active .gastro-tab-title{color:#B8973A}
+.gastro-tab-title::after{content:'›';font-size:1.2rem;opacity:.5;transition:transform .3s}
+.gastro-tab.active .gastro-tab-title::after{transform:rotate(90deg)}
+.gastro-tab-items{
+  font-size:.82rem;color:#6B6355;line-height:2;padding-left:1rem;
+  max-height:0;overflow:hidden;transition:max-height .5s ease;
+}
+.gastro-tab.active .gastro-tab-items{max-height:200px;padding-bottom:.5rem}
+.gastro-right{position:relative;overflow:hidden}
+.gastro-panel{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.gastro-panel.active{opacity:1}
+.gastro-panel img{width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.gastro-caption{
+  position:absolute;bottom:0;left:0;right:0;padding:3rem;
+  background:linear-gradient(transparent,rgba(12,11,9,.7));color:#FDFCF9;
+}
+.gastro-caption h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;font-style:italic}
+
+/* PROCESSO */
+#processo{background:#0C0B09}
+.processo-inner{
+  height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:5rem 4rem;
+}
+.processo-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  width:100%;max-width:1100px;margin-top:4rem;position:relative;
+}
+.processo-steps::before{
+  content:'';position:absolute;top:2.4rem;left:12.5%;right:12.5%;
+  height:1px;background:rgba(184,151,58,.2);
+}
+.p-step{
+  text-align:center;padding:0 2rem;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s var(--ease-expo),transform .6s var(--ease-expo);
+}
+#processo.active .p-step:nth-child(1){opacity:1;transform:none;transition-delay:.3s}
+#processo.active .p-step:nth-child(2){opacity:1;transform:none;transition-delay:.5s}
+#processo.active .p-step:nth-child(3){opacity:1;transform:none;transition-delay:.7s}
+#processo.active .p-step:nth-child(4){opacity:1;transform:none;transition-delay:.9s}
+.p-num{
+  width:50px;height:50px;border:1px solid rgba(184,151,58,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#D4AF5A;
+}
+.p-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#FDFCF9;margin-bottom:.75rem;font-style:italic}
+.p-desc{font-size:.82rem;color:rgba(244,239,230,.55);line-height:1.8}
+
+/* DEPOIMENTOS */
+#depoimentos{background:#1A1814}
+.depo-inner{
+  height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:5rem 2rem;position:relative;
+}
+.depo-track{width:100%;max-width:800px;position:relative;min-height:240px}
+.depo-slide{
+  text-align:center;position:absolute;inset:0;
+  opacity:0;transform:translateX(30px);
+  transition:opacity .6s ease,transform .6s ease;pointer-events:none;
+}
+.depo-slide.active{opacity:1;transform:translateX(0);pointer-events:all;position:relative}
+.depo-quote{font-size:3rem;color:rgba(184,151,58,.25);font-family:'Cormorant Garamond',serif;line-height:1;margin-bottom:1.5rem}
+.depo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:300;font-style:italic;
+  color:#FDFCF9;line-height:1.65;margin-bottom:2rem;
+}
+.depo-author{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:#B8973A}
+.depo-progress{display:flex;gap:.5rem;margin-top:3rem}
+.depo-dot{width:24px;height:2px;background:rgba(244,239,230,.2);transition:background .3s,width .3s;cursor:pointer}
+.depo-dot.active{background:#B8973A;width:40px}
+
+/* GALERIA */
+#galeria{background:#F4EFE6}
+.gal-header{text-align:center;padding:3.5rem 2rem 2rem;color:#2A2720}
+.gal-header .s-eyebrow{color:#B8973A}
+.gal-header .s-title{color:#2A2720}
+.gal-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);
+  gap:4px;height:calc(100% - 148px);padding:0 4px 4px;
+}
+.gal-item{overflow:hidden;cursor:pointer;position:relative;background:#e0dbd3}
+.gal-item:nth-child(1){grid-column:1/3;grid-row:1/2}
+.gal-item:nth-child(2){grid-column:3/4;grid-row:1/2}
+.gal-item:nth-child(3){grid-column:4/5;grid-row:1/3}
+.gal-item:nth-child(4){grid-column:1/2;grid-row:2/3}
+.gal-item:nth-child(5){grid-column:2/3;grid-row:2/3}
+.gal-item:nth-child(6){grid-column:3/4;grid-row:2/3}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-luxury),filter .5s;filter:brightness(.9) saturate(.85)}
+.gal-item:hover img{transform:scale(1.06);filter:brightness(1) saturate(1)}
+.gal-overlay{position:absolute;inset:0;background:rgba(12,11,9,0);transition:background .4s;display:flex;align-items:center;justify-content:center}
+.gal-item:hover .gal-overlay{background:rgba(12,11,9,.3)}
+.gal-zoom{opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s;color:#FDFCF9;font-size:2rem;font-weight:300}
+.gal-item:hover .gal-zoom{opacity:1;transform:scale(1)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(12,11,9,.97);z-index:200;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lb-img{max-width:90vw;max-height:90vh;object-fit:contain;animation:lbIn .3s ease}
+@keyframes lbIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.lb-close{
+  position:absolute;top:2rem;right:2rem;
+  color:#F4EFE6;font-size:1.2rem;
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(244,239,230,.3);transition:border-color .3s,color .3s;cursor:pointer;
+}
+.lb-close:hover{border-color:#B8973A;color:#D4AF5A}
+.lb-prev,.lb-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  color:#F4EFE6;font-size:2.5rem;cursor:pointer;
+  width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+  transition:color .3s;
+}
+.lb-prev{left:2rem}.lb-next{right:2rem}
+.lb-prev:hover,.lb-next:hover{color:#D4AF5A}
+
+/* FAQ */
+#faq{background:#0C0B09}
+.faq-inner{height:100%;display:grid;grid-template-columns:1fr 1.5fr}
+.faq-left{
+  padding:6rem 4rem;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(184,151,58,.15);
+}
+.faq-left p{font-size:.88rem;color:rgba(244,239,230,.5);line-height:1.8;margin-top:1.5rem}
+.faq-right{padding:5rem 4rem;overflow-y:auto;display:flex;flex-direction:column;justify-content:center}
+.faq-item{border-bottom:1px solid rgba(184,151,58,.15)}
+.faq-q{
+  width:100%;text-align:left;padding:1.3rem 0;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  color:#F4EFE6;font-size:.88rem;font-weight:400;transition:color .3s;
+}
+.faq-q:hover{color:#D4AF5A}
+.faq-q.open{color:#D4AF5A}
+.faq-icon{
+  flex-shrink:0;width:24px;height:24px;border:1px solid rgba(184,151,58,.4);
+  display:flex;align-items:center;justify-content:center;color:#B8973A;
+  transition:transform .4s var(--ease-expo),border-color .3s;
+}
+.faq-q.open .faq-icon{transform:rotate(45deg);border-color:#B8973A}
+.faq-a{font-size:.84rem;color:rgba(244,239,230,.6);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s}
+.faq-a.open{max-height:200px;padding-bottom:1.3rem}
+
+/* CONTACTO */
+#contacto{background:#F4EFE6}
+.contacto-inner{height:100%;display:grid;grid-template-columns:1fr 1fr}
+.contacto-left{
+  background:#0C0B09;display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 5rem;position:relative;overflow:hidden;
+}
+.contacto-left::before{
+  content:'';position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80');
+  background-size:cover;background-position:center;opacity:.12;
+}
+.contacto-left-inner{position:relative;z-index:2}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:300;font-style:italic;color:#FDFCF9;margin:1rem 0 2.5rem}
+.c-info{display:flex;flex-direction:column;gap:1.5rem}
+.c-info-item{display:flex;align-items:flex-start;gap:1rem}
+.c-icon{
+  width:38px;height:38px;border:1px solid rgba(184,151,58,.35);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:#D4AF5A;font-style:normal;
+}
+.c-info-text{font-size:.82rem;color:rgba(244,239,230,.7);line-height:1.6}
+.c-info-text strong{display:block;color:#D4AF5A;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.2rem;font-weight:400}
+.contacto-right{padding:4rem;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;color:#2A2720}
+.contacto-right .s-eyebrow{margin-bottom:.75rem}
+.contacto-right h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;font-style:italic;color:#2A2720;margin-bottom:2rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem}
+.f-field{display:flex;flex-direction:column;gap:.35rem}
+.f-field.full{grid-column:1/-1}
+.f-field label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#6B6355}
+.f-field input,.f-field textarea,.f-field select{
+  background:transparent;border:none;border-bottom:1px solid rgba(184,151,58,.3);
+  padding:.7rem 0;color:#2A2720;font-family:'Jost',sans-serif;font-size:.9rem;
+  outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none;
+}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{border-color:#B8973A}
+.f-field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.f-submit{
+  margin-top:1.5rem;background:#B8973A;color:#0C0B09;
+  padding:.9rem 2.5rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;border:none;
+  transition:background .3s;align-self:flex-start;
+}
+.f-submit:hover{background:#D4AF5A}
+.f-msg{font-size:.82rem;color:#B8973A;margin-top:.8rem;min-height:1.2em}
+
+/* WHATSAPP */
+.wa{
+  position:fixed;bottom:2rem;right:2rem;z-index:150;
+  width:56px;height:56px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 4px 20px rgba(37,211,102,.3);transition:transform .3s,background .3s;
+}
+.wa::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(37,211,102,.4);animation:waPulse 2.5s ease-out infinite;
+}
+.wa:hover{transform:scale(1.1);background:#1ebe5d}
+.wa svg{width:26px;height:26px;fill:#fff}
+@keyframes waPulse{
+  0%{transform:scale(1);opacity:1}
+  100%{transform:scale(1.7);opacity:0}
+}
+
+/* COOKIE */
+.cookie{
+  position:fixed;bottom:0;left:0;right:0;z-index:180;
+  background:rgba(26,24,20,.97);backdrop-filter:blur(10px);
+  padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  border-top:1px solid rgba(184,151,58,.2);transition:transform .5s ease;
+}
+.cookie.gone{transform:translateY(100%)}
+.cookie-text{font-size:.82rem;color:rgba(244,239,230,.7);max-width:600px;line-height:1.6}
+.cookie-text a{color:#D4AF5A;text-decoration:underline}
+.cookie-btns{display:flex;gap:.75rem;flex-shrink:0}
+.c-btn{padding:.55rem 1.3rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-family:'Jost',sans-serif}
+.c-btn-accept{background:#B8973A;color:#0C0B09;border:none}
+.c-btn-reject{background:transparent;color:#F4EFE6;border:1px solid rgba(244,239,230,.3)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .sobre-inner{grid-template-columns:1fr}
+  .sobre-photo{display:none}
+  .sobre-content{padding:5rem 3rem}
+  .gastro-inner{grid-template-columns:1fr}
+  .gastro-right{display:none}
+  .faq-inner{grid-template-columns:1fr}
+  .faq-left{display:none}
+  .contacto-inner{grid-template-columns:1fr}
+  .contacto-left{display:none}
+  .processo-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .processo-steps::before{display:none}
+  .gal-grid{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}
+  .gal-item:nth-child(n){grid-column:auto;grid-row:auto}
+  .gal-item:nth-child(1){grid-column:1/3}
+}
+@media(max-width:768px){
+  .nav{padding:0 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:flex}
+  .dot-nav{display:none}
+  .site-wrapper{height:auto;overflow:visible}
+  .section{position:relative;opacity:1;transform:none;pointer-events:all;height:auto;min-height:100svh}
+  .section.above{transform:none;opacity:1}
+  .hero-actions{flex-direction:column;align-items:center}
+  .venue-content{padding:0 2rem;padding-top:100px}
+  .venue-name{font-size:2rem}
+  .s-card{width:300px;height:70vmax}
+  .processo-steps{grid-template-columns:1fr;gap:2.5rem}
+  .faq-right{padding:4rem 1.5rem}
+  .contacto-right{padding:3rem 1.5rem}
+  .form-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr 1fr;height:auto;grid-template-rows:auto}
+  .gal-item{height:200px}
+  .gal-item:nth-child(n){grid-column:auto;grid-row:auto}
+  .gal-item:nth-child(1){grid-column:1/3;height:250px}
+  .cookie{flex-direction:column;padding:1.5rem;gap:1rem;text-align:center}
+  .cookie-btns{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="cookie" id="cookie">
+  <p class="cookie-text">Utilizamos cookies para melhorar a sua experiência. <a href="#">Saiba mais</a></p>
+  <div class="cookie-btns">
+    <button class="c-btn c-btn-reject" onclick="dismissCookie()">Rejeitar</button>
+    <button class="c-btn c-btn-accept" onclick="dismissCookie()">Aceitar Cookies</button>
+  </div>
+</div>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-logo">Divinal <span>Catering</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goSection(0);return false">Início</a></li>
+    <li><a href="#" onclick="goSection(1);return false">Sobre</a></li>
+    <li><a href="#" onclick="goSection(2);return false">Espaços</a></li>
+    <li><a href="#" onclick="goSection(3);return false">Serviços</a></li>
+    <li><a href="#" onclick="goSection(4);return false">Gastronomia</a></li>
+    <li><a href="#" onclick="goSection(8);return false">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="goSection(9);return false">Solicitar Proposta</button>
+  <button class="nav-burger" id="navBurger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile" id="mobileNav">
+  <a href="#" onclick="goSection(0);closeMobileNav();return false">Início</a>
+  <a href="#" onclick="goSection(1);closeMobileNav();return false">Sobre</a>
+  <a href="#" onclick="goSection(2);closeMobileNav();return false">Espaços</a>
+  <a href="#" onclick="goSection(3);closeMobileNav();return false">Serviços</a>
+  <a href="#" onclick="goSection(4);closeMobileNav();return false">Gastronomia</a>
+  <a href="#" onclick="goSection(8);closeMobileNav();return false">FAQ</a>
+  <a href="#" onclick="goSection(9);closeMobileNav();return false">Contacto</a>
+</div>
+
+<nav class="dot-nav" id="dotNav"></nav>
+
+<div class="site-wrapper" id="siteWrapper">
+
+  <!-- 1: HERO -->
+  <section class="section active" id="hero" data-s="0">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Gastronomia · Excelência · Memórias</p>
+      <h1 class="hero-title">
+        <span class="word"><span class="word-inner">Arte&nbsp;</span></span><span class="word"><span class="word-inner">à&nbsp;</span></span><span class="word"><span class="word-inner">Mesa,</span></span><br>
+        <span class="word"><span class="word-inner">Memórias&nbsp;</span></span><span class="word"><span class="word-inner">no&nbsp;</span></span><span class="word"><span class="word-inner">Coração</span></span>
+      </h1>
+      <p class="hero-subtitle">Transformamos o seu casamento numa experiência gastronómica que os seus convidados recordarão para sempre.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-gold" onclick="goSection(9);return false">Solicitar Proposta</a>
+        <a href="#" class="btn-outline" onclick="goSection(2);return false">Ver Espaços</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- 2: SOBRE -->
+  <section class="section" id="sobre" data-s="1">
+    <div class="sobre-inner">
+      <div class="sobre-photo">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt="Equipa Divinal Catering" loading="lazy">
+      </div>
+      <div class="sobre-content">
+        <div class="gold-line"></div>
+        <p class="eyebrow">A Nossa História</p>
+        <h2 class="sobre-title reveal-title">Paixão pela<br>Gastronomia Portuguesa</h2>
+        <p class="sobre-text reveal-text">A Divinal Catering nasceu da paixão pela cozinha portuguesa e pelo desejo de proporcionar momentos verdadeiramente inesquecíveis. Com mais de uma década de experiência, somos especialistas em transformar o dia mais especial da sua vida numa celebração gastronómica de excelência.</p>
+        <p class="sobre-text reveal-text" style="transition-delay:1.25s">Trabalhamos com os melhores espaços do Norte de Portugal, conjugando ingredientes de primeira qualidade com técnicas contemporâneas, sempre com respeito pela tradição gastronómica da nossa região.</p>
+        <div class="sobre-stats reveal-stats">
+          <div><span class="stat-num">12+</span><span class="stat-label">Anos de Experiência</span></div>
+          <div><span class="stat-num">500+</span><span class="stat-label">Casamentos Realizados</span></div>
+          <div><span class="stat-num">7</span><span class="stat-label">Espaços Parceiros</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: ESPACOS -->
+  <section class="section" id="espacos" data-s="2">
+    <div class="espacos-inner">
+      <div class="venue-slide active" data-v="0">
+        <div class="venue-bg" style="background-image:url('https://www.palacioigrejavelha.com/resources/img/slider/palacio_igreja_velha_26.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">01</div>
+          <h2 class="venue-name">Palácio da Igreja Velha</h2>
+          <p class="venue-location">Barcelos, Braga</p>
+          <p class="venue-desc">Um palácio histórico do século XVIII rodeado de jardins formais e uma atmosfera de elegância intemporal, ideal para cerimónias de sonho.</p>
+          <a href="https://www.palacioigrejavelha.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="1">
+        <div class="venue-bg" style="background-image:url('https://static.wixstatic.com/media/efcb6c_1a1137a26ff045e2967337d8b8cbc8e4~mv2.jpg/v1/fill/w_1276,h_936,al_b,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/efcb6c_1a1137a26ff045e2967337d8b8cbc8e4~mv2.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">02</div>
+          <h2 class="venue-name">Lameiras Eventos</h2>
+          <p class="venue-location">Braga</p>
+          <p class="venue-desc">Um espaço contemporâneo com jardins exuberantes e salões modernos, perfeito para casamentos que unem sofisticação e natureza.</p>
+          <a href="https://www.lameiraseventos.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="2">
+        <div class="venue-bg" style="background-image:url('https://www.quintadecaslopo.com/templates/alpine/img/img-inicio.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">03</div>
+          <h2 class="venue-name">Quinta de Caslopo</h2>
+          <p class="venue-location">Braga</p>
+          <p class="venue-desc">Uma quinta tradicional minhota com arquitectura que respira autenticidade, envolvida por vinhas e natureza preservada.</p>
+          <a href="https://www.quintadecaslopo.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="3">
+        <div class="venue-bg" style="background-image:url('http://covelo.quintadocovelo.com.pt/wp-content/uploads/2018/01/jpg-espaco.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">04</div>
+          <h2 class="venue-name">Quinta do Covelo</h2>
+          <p class="venue-location">Porto</p>
+          <p class="venue-desc">Encaixada na natureza verdejante do Porto, esta quinta oferece um cenário idílico para celebrações íntimas e memoráveis.</p>
+          <a href="http://www.quintadocovelo.com.pt" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="4">
+        <div class="venue-bg" style="background-image:url('https://www.quintadascamelias.com/assets/modulos/galeria/quinta/imagem1.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">05</div>
+          <h2 class="venue-name">Quinta das Camélias</h2>
+          <p class="venue-location">Vila Nova de Gaia</p>
+          <p class="venue-desc">Com vistas deslumbrantes sobre o Rio Douro, esta quinta oferece um cenário de rara beleza para cerimónias ao ar livre.</p>
+          <a href="https://www.quintadascamelias.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="5">
+        <div class="venue-bg" style="background-image:url('https://quintadocolegio.com/c22/media/2024/06/QuintadoColegio_RicardoPereira_2024_012_LOW.jpg?id=10793')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">06</div>
+          <h2 class="venue-name">Quinta do Colégio</h2>
+          <p class="venue-location">Braga</p>
+          <p class="venue-desc">Um espaço imponente com arquitectura senhorial, jardins românticos e salões amplos para recepcionar até 500 convidados em grande estilo.</p>
+          <a href="https://www.quintadocolegio.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-slide" data-v="6">
+        <div class="venue-bg" style="background-image:url('https://quintacardeal.com/site/wp-content/uploads/2024/07/D_G.Casamento.0720-scaled.jpg')"></div>
+        <div class="venue-overlay"></div>
+        <div class="venue-content">
+          <div class="venue-number">07</div>
+          <h2 class="venue-name">Quinta Cardeal</h2>
+          <p class="venue-location">Braga</p>
+          <p class="venue-desc">Premiada como um dos melhores espaços de casamentos em Portugal, a Quinta Cardeal combina modernidade e tradição numa experiência única.</p>
+          <a href="https://www.quintacardeal.com" target="_blank" rel="noopener" class="venue-link">Visitar Espaço →</a>
+        </div>
+      </div>
+      <div class="venue-dots" id="venueDots"></div>
+      <div class="venue-controls">
+        <span class="venue-counter" id="venueCounter">01 / 07</span>
+        <div style="display:flex;gap:.5rem">
+          <button class="venue-arrow" onclick="prevVenue()" aria-label="Anterior">&#8249;</button>
+          <button class="venue-arrow" onclick="nextVenue()" aria-label="Próximo">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: SERVICOS -->
+  <section class="section" id="servicos" data-s="3">
+    <div class="s-header">
+      <p class="s-eyebrow">O Que Oferecemos</p>
+      <h2 class="s-title">Serviços de Excelência</h2>
+    </div>
+    <div class="s-track-wrap" id="sTrackWrap">
+      <div class="s-track" id="sTrack">
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◈</div>
+            <h3>Banquetes de Casamento</h3>
+            <p>Menus exclusivos desenhados para o seu dia especial, com opções personalizadas que reflectem os vossos gostos e a vossa história.</p>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◇</div>
+            <h3>Cocktail de Recepção</h3>
+            <p>Canapés de autor e cocktails personalizados para receber os convidados com elegância enquanto aguardam os noivos.</p>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◉</div>
+            <h3>Serviço de Mesa</h3>
+            <p>Equipa treinada para um serviço de empratamento de alto nível, garantindo uma experiência de restauração em cada detalhe.</p>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◆</div>
+            <h3>Mesa de Doces</h3>
+            <p>Exposições de doçaria tradicional portuguesa e confeitaria artesanal, uma atracção visual e gastronómica.</p>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◈</div>
+            <h3>Bolo de Casamento</h3>
+            <p>Criações exclusivas em parceria com as melhores pasteleiras do Norte, bolos que são obras de arte no sabor e na apresentação.</p>
+          </div>
+        </div>
+        <div class="s-card">
+          <div class="s-card-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80')"></div>
+          <div class="s-card-overlay"></div>
+          <div class="s-card-content">
+            <div class="s-card-icon">◇</div>
+            <h3>Open Bar Premium</h3>
+            <p>Selecção criteriosa de vinhos portugueses, espumantes e cocktails premium, com serviço de bar toda a noite.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-hint">Deslize para explorar</div>
+    </div>
+  </section>
+
+  <!-- 5: GASTRONOMIA -->
+  <section class="section" id="gastronomia" data-s="4">
+    <div class="gastro-inner">
+      <div class="gastro-left">
+        <div class="gold-line" style="background:#B8973A"></div>
+        <p class="s-eyebrow">A Nossa Carta</p>
+        <h2 class="s-title" style="color:#2A2720;margin:0.5rem 0 2rem">Sabores que<br>Contam Histórias</h2>
+        <div id="gastroTabs">
+          <div class="gastro-tab active" onclick="setGastroTab(0,this)">
+            <div class="gastro-tab-title">Cocktail &amp; Entradas</div>
+            <div class="gastro-tab-items">Canapés de Bacalhau · Broa de Avintes c/ Alheira · Mini Francesinhas · Tosta de Presunto Pata Negra · Croquetes de Atum · Rissóis de Camarão · Cocktail de Ananás c/ Vinho Verde</div>
+          </div>
+          <div class="gastro-tab" onclick="setGastroTab(1,this)">
+            <div class="gastro-tab-title">Pratos Principais</div>
+            <div class="gastro-tab-items">Lombo de Vaca em Crosta de Ervas · Bacalhau à Brás de Autor · Arroz de Pato Confitado · Polvo Grelhado c/ Açorda · Leitão Assado à Bairrada · Risotto de Cogumelos Silvestres</div>
+          </div>
+          <div class="gastro-tab" onclick="setGastroTab(2,this)">
+            <div class="gastro-tab-title">Sobremesas</div>
+            <div class="gastro-tab-items">Bolo de Noiva Personalizado · Tarte de Amêndoa com Doce de Ovos · Pastéis de Nata de Autor · Mousse de Chocolate 70% · Leite Creme Brûlée · Toucinho do Céu · Mesa de Queijos DOP</div>
+          </div>
+          <div class="gastro-tab" onclick="setGastroTab(3,this)">
+            <div class="gastro-tab-title">Vinhos &amp; Bebidas</div>
+            <div class="gastro-tab-items">Vinho Verde Alvarinho · Douro Reserva Tinto · Espumante Rosé Bairrada · Porto Branco Tawny 10 anos · Gin Artesanal Português · Cocktails Personalizados · Bar de Especialidades</div>
+          </div>
+        </div>
+      </div>
+      <div class="gastro-right">
+        <div class="gastro-panel active" data-p="0"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Cocktail" loading="lazy"><div class="gastro-caption"><h3>Cocktail de Recepção</h3></div></div>
+        <div class="gastro-panel" data-p="1"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80" alt="Pratos" loading="lazy"><div class="gastro-caption"><h3>Pratos Principais</h3></div></div>
+        <div class="gastro-panel" data-p="2"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80" alt="Sobremesas" loading="lazy"><div class="gastro-caption"><h3>Sobremesas</h3></div></div>
+        <div class="gastro-panel" data-p="3"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Vinhos" loading="lazy"><div class="gastro-caption"><h3>Vinhos &amp; Bebidas</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: PROCESSO -->
+  <section class="section" id="processo" data-s="5">
+    <div class="processo-inner">
+      <p class="s-eyebrow">Como Trabalhamos</p>
+      <h2 class="s-title" style="color:#FDFCF9;margin:.5rem 0;font-style:italic">Do Primeiro Contacto<br>ao Dia Perfeito</h2>
+      <div class="processo-steps">
+        <div class="p-step"><div class="p-num">01</div><h3 class="p-title">Reunião Inicial</h3><p class="p-desc">Encontramo-nos para conhecer a vossa visão, o espaço escolhido e os vossos gostos. Uma conversa sem compromisso.</p></div>
+        <div class="p-step"><div class="p-num">02</div><h3 class="p-title">Proposta Personalizada</h3><p class="p-desc">Criamos uma proposta à medida com menus adaptados às vossas preferências, ao número de convidados e orçamento.</p></div>
+        <div class="p-step"><div class="p-num">03</div><h3 class="p-title">Prova de Menus</h3><p class="p-desc">Convidamo-los para uma prova exclusiva onde podem degustar e ajustar os pratos escolhidos ao seu gosto.</p></div>
+        <div class="p-step"><div class="p-num">04</div><h3 class="p-title">O Vosso Dia</h3><p class="p-desc">No grande dia, a nossa equipa trata de tudo para que possam desfrutar completamente. Só precisam de sorrir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7: DEPOIMENTOS -->
+  <section class="section" id="depoimentos" data-s="6">
+    <div class="depo-inner">
+      <p class="s-eyebrow">O Que Dizem de Nós</p>
+      <div class="depo-track" id="depoTrack">
+        <div class="depo-slide active"><div class="depo-quote">"</div><p class="depo-text">A Divinal Catering superou todas as nossas expectativas. Cada prato foi uma obra de arte, e os nossos convidados ainda hoje falam do jantar do nosso casamento. Foi verdadeiramente mágico.</p><p class="depo-author">Ana &amp; Miguel · Palácio da Igreja Velha, 2024</p></div>
+        <div class="depo-slide"><div class="depo-quote">"</div><p class="depo-text">Do cocktail à sobremesa final, cada momento foi impecável. A equipa tem uma atenção ao detalhe que nos deixou completamente rendidos. Recomendamos de olhos fechados.</p><p class="depo-author">Sofia &amp; João · Quinta Cardeal, 2024</p></div>
+        <div class="depo-slide"><div class="depo-quote">"</div><p class="depo-text">Escolher a Divinal Catering foi a melhor decisão que tomámos. O buffet de doces foi deslumbrante e os pratos principais, de nível de restaurante com estrela Michelin.</p><p class="depo-author">Marta &amp; Pedro · Quinta das Camélias, 2023</p></div>
+        <div class="depo-slide"><div class="depo-quote">"</div><p class="depo-text">Profissionalismo, criatividade e sabor extraordinário. A Divinal não é apenas catering — é uma experiência que eleva o vosso casamento a um nível completamente diferente.</p><p class="depo-author">Catarina &amp; Rui · Quinta do Colégio, 2023</p></div>
+      </div>
+      <div class="depo-progress" id="depoProgress"></div>
+    </div>
+  </section>
+
+  <!-- 8: GALERIA -->
+  <section class="section" id="galeria" data-s="7">
+    <div class="gal-header">
+      <p class="s-eyebrow">Galeria</p>
+      <h2 class="s-title">Momentos Inesquecíveis</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item" onclick="openLb(0)"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900&q=80" alt="Mesa de casamento" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+      <div class="gal-item" onclick="openLb(1)"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Gastronomia" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+      <div class="gal-item" onclick="openLb(2)"><img src="https://www.palacioigrejavelha.com/resources/img/slider/palacio_igreja_velha_15.jpg" alt="Palácio da Igreja Velha" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+      <div class="gal-item" onclick="openLb(3)"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Doces" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+      <div class="gal-item" onclick="openLb(4)"><img src="https://www.quintadascamelias.com/assets/modulos/galeria/quinta/imagem2.jpg" alt="Quinta das Camélias" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+      <div class="gal-item" onclick="openLb(5)"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Prato de autor" loading="lazy"><div class="gal-overlay"><div class="gal-zoom">+</div></div></div>
+    </div>
+  </section>
+
+  <!-- 9: FAQ -->
+  <section class="section" id="faq" data-s="8">
+    <div class="faq-inner">
+      <div class="faq-left">
+        <div class="gold-line"></div>
+        <p class="s-eyebrow">Perguntas Frequentes</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:300;font-style:italic;color:#FDFCF9;margin:1rem 0">Temos Respostas<br>para Si</h2>
+        <p>Encontre aqui as respostas às perguntas mais comuns. Se não encontrar o que procura, entre em contacto connosco directamente.</p>
+      </div>
+      <div class="faq-right">
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Com quanto tempo de antecedência devo reservar?<span class="faq-icon">+</span></button><div class="faq-a">Recomendamos reservar com um mínimo de 12 meses de antecedência para casamentos, especialmente para datas de Primavera e Verão. Analisamos cada caso individualmente e fazemos o possível para acomodar as vossas necessidades.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Existe um número mínimo de convidados?<span class="faq-icon">+</span></button><div class="faq-a">O número mínimo de convidados é de 50 pessoas para o serviço de banquete completo. Para eventos mais íntimos, temos pacotes especiais a partir de 20 pessoas, adaptados a celebrações mais privadas.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Os menus são personalizáveis?<span class="faq-icon">+</span></button><div class="faq-a">Absolutamente. Todos os nossos menus são construídos à medida de cada casal. Trabalhamos com as vossas preferências, restrições alimentares e sazonalidade dos ingredientes para criar uma experiência verdadeiramente única.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">A Divinal Catering também fornece o espaço?<span class="faq-icon">+</span></button><div class="faq-a">Somos parceiros de 7 espaços exclusivos no Norte de Portugal. No entanto, também trabalhamos em espaços externos. Se já têm um espaço escolhido, fale connosco — temos experiência em adaptar os nossos serviços a qualquer ambiente.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Fazem prova de menus antes do evento?<span class="faq-icon">+</span></button><div class="faq-a">Sim, incluída no pacote de casamento está uma prova de menus exclusiva para os noivos e até 4 convidados, onde ajustamos os pratos finais às vossas preferências antes do grande dia.</div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Qual é o processo de pagamento?<span class="faq-icon">+</span></button><div class="faq-a">Após confirmação, pedimos um sinal de 25% para reserva da data. Um segundo pagamento de 50% é efectuado 60 dias antes do evento, e o saldo de 25% é liquidado 7 dias após o evento.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10: CONTACTO -->
+  <section class="section" id="contacto" data-s="9">
+    <div class="contacto-inner">
+      <div class="contacto-left">
+        <div class="contacto-left-inner">
+          <div class="gold-line"></div>
+          <p class="s-eyebrow">Fale Connosco</p>
+          <h2 class="c-title">Vamos Criar<br>Algo Especial</h2>
+          <div class="c-info">
+            <div class="c-info-item"><div class="c-icon">✆</div><div class="c-info-text"><strong>Telefone</strong><a href="tel:+351919698505">+351 919 698 505</a></div></div>
+            <div class="c-info-item"><div class="c-icon">✉</div><div class="c-info-text"><strong>Email</strong><a href="mailto:geral@divinalcatering.com">geral@divinalcatering.com</a></div></div>
+            <div class="c-info-item"><div class="c-icon">◷</div><div class="c-info-text"><strong>Horário</strong>Segunda a Sexta, 9h–18h</div></div>
+            <div class="c-info-item"><div class="c-icon">◎</div><div class="c-info-text"><strong>Área de Serviço</strong>Norte de Portugal · Braga · Porto · Minho</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contacto-right">
+        <p class="s-eyebrow">Pedido de Orçamento</p>
+        <h2>Conte-nos a Vossa História</h2>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-grid">
+            <div class="f-field"><label>Nome dos Noivos</label><input type="text" placeholder="Ana &amp; Miguel" required></div>
+            <div class="f-field"><label>Data do Casamento</label><input type="date" required></div>
+            <div class="f-field"><label>Email</label><input type="email" placeholder="vosso@email.com" required></div>
+            <div class="f-field"><label>Telefone</label><input type="tel" placeholder="+351 9XX XXX XXX"></div>
+            <div class="f-field"><label>Nº de Convidados</label><select><option value="">Seleccione</option><option>20–50 pessoas</option><option>50–100 pessoas</option><option>100–200 pessoas</option><option>200–350 pessoas</option><option>350+ pessoas</option></select></div>
+            <div class="f-field"><label>Espaço</label><select><option value="">Qualquer espaço</option><option>Palácio da Igreja Velha</option><option>Lameiras Eventos</option><option>Quinta de Caslopo</option><option>Quinta do Covelo</option><option>Quinta das Camélias</option><option>Quinta do Colégio</option><option>Quinta Cardeal</option><option>Espaço Próprio</option></select></div>
+            <div class="f-field full"><label>Mensagem</label><textarea placeholder="Conte-nos a vossa visão para o dia especial..."></textarea></div>
+          </div>
+          <button type="submit" class="f-submit">Enviar Pedido</button>
+          <div class="f-msg" id="fMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+</div>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/351919698505?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20catering%20para%20casamentos." class="wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ─── CORE ─────────────────────────────────────────────────────────
+const isMobile = () => window.innerWidth <= 768;
+let cur = 0, animating = false, cooldown = false;
+const TOTAL = 10;
+
+function goSection(n) {
+  if (isMobile()) return;
+  if (animating || n === cur || n < 0 || n >= TOTAL) return;
+  const sects = document.querySelectorAll('.section');
+  const from = sects[cur], to = sects[n];
+  const down = n > cur;
+  animating = true;
+
+  to.style.cssText = 'transition:none;transform:translateY(' + (down?'100%':'-100%') + ');opacity:0';
+  to.classList.remove('active','above');
+  to.offsetHeight;
+  to.style.cssText = '';
+
+  from.style.transform = down ? 'translateY(-100%)' : 'translateY(100%)';
+  from.style.opacity = '0';
+  from.classList.remove('active');
+  from.classList.add('above');
+
+  to.classList.add('active');
+
+  cur = n;
+  updateDots();
+  updateNavStyle();
+
+  setTimeout(() => {
+    animating = false;
+    from.style.transform = '';
+    from.style.opacity = '';
+  }, 750);
+}
+
+// WHEEL
+document.addEventListener('DOMContentLoaded', () => {
+  if (isMobile()) return;
+
+  document.getElementById('siteWrapper').addEventListener('wheel', e => {
+    e.preventDefault();
+    if (cooldown || animating) return;
+
+    // Horizontal scroll for services
+    if (cur === 3) {
+      const track = document.getElementById('sTrack');
+      const wrap = document.getElementById('sTrackWrap');
+      const maxX = track.scrollWidth - wrap.clientWidth;
+      const cx = parseFloat(track.dataset.x || 0);
+      if (e.deltaY > 0 && cx > -maxX + 10) {
+        const nx = Math.max(-maxX, cx - 360);
+        track.dataset.x = nx;
+        track.style.transform = `translateX(${nx}px)`;
+        setCd(500); return;
+      }
+      if (e.deltaY < 0 && cx < -10) {
+        const nx = Math.min(0, cx + 360);
+        track.dataset.x = nx;
+        track.style.transform = `translateX(${nx}px)`;
+        setCd(500); return;
+      }
+    }
+
+    if (Math.abs(e.deltaY) < 3) return;
+    setCd(900);
+    goSection(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // Touch swipe
+  let ty = 0;
+  document.getElementById('siteWrapper').addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  document.getElementById('siteWrapper').addEventListener('touchend', e => {
+    const d = ty - e.changedTouches[0].clientY;
+    if (Math.abs(d) > 60) goSection(cur + (d > 0 ? 1 : -1));
+  }, { passive: true });
+});
+
+function setCd(ms) { cooldown = true; setTimeout(() => cooldown = false, ms); }
+
+// KEYBOARD
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goSection(cur + 1); }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goSection(cur - 1); }
+  if (e.key === 'Escape') closeLb();
+});
+
+// DOT NAV
+function buildDots() {
+  const nav = document.getElementById('dotNav');
+  const labels = ['Início','Sobre','Espaços','Serviços','Gastronomia','Processo','Depoimentos','Galeria','FAQ','Contacto'];
+  for (let i = 0; i < TOTAL; i++) {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', labels[i]);
+    b.onclick = () => goSection(i);
+    if (i === 0) b.classList.add('active');
+    nav.appendChild(b);
+  }
+}
+function updateDots() {
+  document.querySelectorAll('.dot-nav button').forEach((b, i) => b.classList.toggle('active', i === cur));
+}
+
+// NAV STYLE
+const lightBg = new Set([1, 4, 7, 9]);
+function updateNavStyle() {
+  const nav = document.getElementById('mainNav');
+  const light = lightBg.has(cur);
+  nav.querySelectorAll('.nav-links a').forEach(a => a.style.color = light ? '#2A2720' : '');
+  document.querySelector('.nav-logo').style.color = light ? '#B8973A' : '#D4AF5A';
+  nav.style.background = light ? 'rgba(244,239,230,0.92)' : '';
+}
+
+// MOBILE NAV
+function toggleMobileNav() {
+  document.getElementById('navBurger').classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('navBurger').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+// VENUES
+let vIdx = 0, vTimer;
+function buildVenueDots() {
+  const c = document.getElementById('venueDots');
+  for (let i = 0; i < 7; i++) {
+    const d = document.createElement('div');
+    d.className = 'venue-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => setVenue(i);
+    c.appendChild(d);
+  }
+}
+function setVenue(n) {
+  document.querySelectorAll('.venue-slide').forEach((s, i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.venue-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+  const p = n => String(n + 1).padStart(2, '0');
+  document.getElementById('venueCounter').textContent = `${p(n)} / ${p(6)}`;
+  vIdx = n;
+}
+function nextVenue() { setVenue((vIdx + 1) % 7); resetVT(); }
+function prevVenue() { setVenue((vIdx + 6) % 7); resetVT(); }
+function resetVT() { clearInterval(vTimer); vTimer = setInterval(nextVenue, 6000); }
+
+// GASTRO TABS
+function setGastroTab(n, el) {
+  document.querySelectorAll('.gastro-tab').forEach((t, i) => t.classList.toggle('active', i === n));
+  document.querySelectorAll('.gastro-panel').forEach((p, i) => p.classList.toggle('active', i === n));
+}
+
+// TESTIMONIALS
+let dIdx = 0, dTimer;
+const dSlides = () => document.querySelectorAll('.depo-slide');
+function buildDepo() {
+  const p = document.getElementById('depoProgress');
+  dSlides().forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'depo-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => setDepo(i);
+    p.appendChild(d);
+  });
+}
+function setDepo(n) {
+  dSlides().forEach((s, i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.depo-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+  dIdx = n;
+}
+function nextDepo() { setDepo((dIdx + 1) % dSlides().length); resetDT(); }
+function resetDT() { clearInterval(dTimer); dTimer = setInterval(nextDepo, 5000); }
+
+// FAQ
+function toggleFaq(btn) {
+  const a = btn.nextElementSibling;
+  const open = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+  if (!open) { a.classList.add('open'); btn.classList.add('open'); }
+}
+
+// LIGHTBOX
+const lbImgs = [
+  'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=85',
+  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=85',
+  'https://www.palacioigrejavelha.com/resources/img/slider/palacio_igreja_velha_15.jpg',
+  'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1400&q=85',
+  'https://www.quintadascamelias.com/assets/modulos/galeria/quinta/imagem2.jpg',
+  'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1400&q=85'
+];
+let lbIdx = 0;
+function openLb(n) {
+  lbIdx = n;
+  document.getElementById('lbImg').src = lbImgs[n];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeLb() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.classList.remove('locked');
+}
+function lbNav(d) {
+  lbIdx = (lbIdx + d + lbImgs.length) % lbImgs.length;
+  document.getElementById('lbImg').src = lbImgs[lbIdx];
+}
+document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLb(); });
+
+// FORM
+function submitForm(e) {
+  e.preventDefault();
+  const m = document.getElementById('fMsg');
+  m.textContent = 'Mensagem enviada com sucesso! Entraremos em contacto brevemente.';
+  setTimeout(() => { e.target.reset(); m.textContent = ''; }, 4000);
+}
+
+// COOKIE
+function dismissCookie() {
+  document.getElementById('cookie').classList.add('gone');
+  localStorage.setItem('dc_ok', '1');
+}
+
+// SCROLL NAV for mobile
+window.addEventListener('scroll', () => {
+  if (isMobile()) {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  }
+});
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('dc_ok')) document.getElementById('cookie').classList.add('gone');
+  buildDots();
+  buildVenueDots();
+  buildDepo();
+  resetVT();
+  resetDT();
+  if (!isMobile()) document.body.classList.add('locked');
+});
+</script>
+</body>
+</html>
