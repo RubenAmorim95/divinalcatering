@@ -1,0 +1,8 @@
+{
+  "name": "divinal-catering",
+  "version": "2.0.0",
+  "description": "Divinal Catering — luxury wedding catering website",
+  "scripts": {
+    "build": "echo 'Static site — no build step required'"
+  }
+}
